@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>真实时薪 · 生命能量（中国版）</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f2efe8;
+            color: #1e2c3a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 24px 12px;
+        }
+        .intro-image {
+            width: min(100%, 960px);
+            margin-bottom: 20px;
+            overflow-x: auto;
+            border-radius: 20px;
+            background: #ffffff;
+        }
+        .intro-image img {
+            display: block;
+            width: 100%;
+            min-width: 900px;
+            height: auto;
+        }
+        .container {
+            max-width: 960px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.07);
+            padding: 36px 32px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a2e3f;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px solid #e8e2d7;
+            padding-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        h1 small {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #7a8b99;
+            background: #f0ede7;
+            padding: 4px 16px;
+            border-radius: 40px;
+            margin-left: auto;
+        }
+        .philosophy {
+            background: #eef3ea;
+            border-radius: 14px;
+            padding: 12px 20px;
+            margin: 14px 0 24px 0;
+            border-left: 5px solid #4f7a6b;
+            font-size: 0.92rem;
+            color: #1f3a2f;
+            line-height: 1.7;
+        }
+        .philosophy code {
+            background: #d9e2d6;
+            padding: 1px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .section-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #1d2f3d;
+            margin: 28px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 2px dashed #dad5ca;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .section-title .badge {
+            background: #dfd9ce;
+            padding: 0 14px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            color: #4d5f6b;
+            font-weight: 500;
+        }
+        .section-title .toggle-btn {
+            background: transparent;
+            border: none;
+            color: #6f8a7a;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 500;
+            margin-left: auto;
+            text-decoration: underline dotted;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+            margin-bottom: 10px;
+        }
+        .row label {
+            width: 190px;
+            font-weight: 500;
+            font-size: 0.88rem;
+            color: #2d4152;
+            flex-shrink: 0;
+        }
+        .row label .hint, .field-note, .hint {
+            display: block;
+            font-weight: 400;
+            color: #8a9ba8;
+            font-size: 0.68rem;
+            line-height: 1.45;
+        }
+        .field-note {
+            margin: -2px 0 12px 0;
+            font-size: 0.78rem;
+        }
+        .row input, .row select {
+            flex: 1;
+            min-width: 100px;
+            padding: 9px 14px;
+            border: 1.5px solid #dfdad1;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            background: #fcfbf9;
+            transition: 0.2s;
+            font-weight: 500;
+            color: #1a2e3f;
+        }
+        .row input:focus, .row select:focus {
+            outline: none;
+            border-color: #7f9a8a;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(127, 154, 138, 0.12);
+        }
+        .row input[type="number"] { -moz-appearance: textfield; }
+        .row input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+        .row select { cursor: pointer; flex: 0 0 220px; }
+        .row .inline-result {
+            font-weight: 600;
+            color: #1d2f3d;
+            font-size: 0.92rem;
+            min-width: 80px;
+        }
+        .check-inline {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #2d4152;
+            width: auto !important;
+            cursor: pointer;
+        }
+        .check-inline input { width: 16px; height: 16px; margin-top: 2px; accent-color: #4f7a6b; flex: none; }
+        .salary-detail {
+            background: #f8f7f2;
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-top: 8px;
+            border: 1px solid #e8e2d7;
+            display: none;
+        }
+        .salary-detail.show { display: block; }
+        .salary-detail .row label { width: 170px; }
+        .matrix-header {
+            display: grid;
+            grid-template-columns: 130px 1fr 1fr 1.2fr;
+            gap: 10px;
+            padding: 8px 0 8px 12px;
+            background: #f4f1ea;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #4d5f6b;
+            letter-spacing: 0.4px;
+            margin-bottom: 4px;
+        }
+        .matrix-row {
+            display: grid;
+            grid-template-columns: 130px 1fr 1fr 1.2fr;
+            gap: 10px;
+            align-items: center;
+            padding: 6px 0 6px 12px;
+            border-bottom: 1px solid #f0ede7;
+        }
+        .matrix-row .cat-label { font-weight: 500; font-size: 0.85rem; color: #2d4152; }
+        .matrix-row .cat-label small {
+            font-weight: 400;
+            color: #8a9ba8;
+            font-size: 0.65rem;
+            display: block;
+        }
+        .matrix-row input, .deduction-item input, .deduction-item select {
+            padding: 7px 10px;
+            border: 1.5px solid #dfdad1;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            background: #fcfbf9;
+            width: 100%;
+            min-width: 50px;
+            color: #1a2e3f;
+        }
+        .matrix-row input:focus, .deduction-item input:focus, .deduction-item select:focus {
+            outline: none;
+            border-color: #7f9a8a;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(127, 154, 138, 0.12);
+        }
+        .matrix-row textarea {
+            padding: 6px 10px;
+            border: 1.5px solid #e2dbd0;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            background: #f8f7f4;
+            resize: vertical;
+            min-height: 30px;
+            width: 100%;
+            font-family: inherit;
+        }
+        .flex-end {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: transparent;
+            border: 1.5px solid #d5cec1;
+            padding: 6px 22px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #5a6c7a;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .btn:hover { background: #eae4d9; border-color: #b9ab96; }
+        .btn-primary { background: #1e2f3d; border-color: #1e2f3d; color: #f5f1e6; }
+        .btn-primary:hover { background: #2d4355; border-color: #2d4355; }
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, #eee8dd, transparent);
+            margin: 28px 0 18px 0;
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 16px 0 10px 0;
+        }
+        .compare-grid, .monthly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .compare-grid .result-card { min-height: 118px; }
+        .compare-grid .value { font-size: 2.2rem; }
+        .advanced-settings, .calculation-details {
+            border: 1px solid #e8e2d7;
+            border-radius: 16px;
+            background: #fbfaf7;
+            margin-top: 18px;
+        }
+        .advanced-settings > summary, .calculation-details > summary {
+            padding: 14px 18px;
+            color: #4d5f6b;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .advanced-inner, .calculation-inner { padding: 0 18px 18px; }
+        .calculation-details .result-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .salary-total {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: #f2efe8;
+            margin: 8px 0 14px;
+        }
+        .salary-total strong { font-size: 1.45rem; color: #1e2f3d; }
+        .salary-total span { color: #687987; font-size: 0.82rem; }
+        .salary-total span small { display: block; margin-top: 4px; font-size: 0.72rem; line-height: 1.5; color: #758490; }
+        .result-card {
+            background: #f8f6f2;
+            border-radius: 18px;
+            padding: 16px 14px 12px;
+            border: 1px solid #edeadf;
+        }
+        .result-card .label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #7e8c9a;
+            font-weight: 600;
+        }
+        .result-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1d2b36;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+        .result-card .value small {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #6f7f8d;
+            margin-left: 4px;
+        }
+        .result-card.highlight { background: #1e2f3d; border-color: #1e2f3d; }
+        .result-card.highlight .label { color: #b0c4d4; }
+        .result-card.highlight .value { color: #f5f1e6; }
+        .result-card.highlight .value small { color: #a4b8c9; }
+        .result-card.negative { background: #6e3b32; border-color: #6e3b32; }
+        .result-card.negative .label { color: #f0d2c8; }
+        .result-card.negative .value { color: #f8f1ea; }
+        .result-card.negative .value small { color: #f0d2c8; }
+        .result-card.gold { background: #e5dccb; border-color: #cbbca6; }
+        .result-card.gold .value { color: #1e2a30; }
+        .breakdown {
+            background: #f8f7f2;
+            border: 1px solid #e8e2d7;
+            border-radius: 18px;
+            padding: 8px 18px 14px;
+            margin-top: 6px;
+        }
+        .break-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 7px 0;
+            font-size: 0.88rem;
+            border-bottom: 1px dashed #eee8dd;
+        }
+        .break-row:last-child { border-bottom: none; }
+        .break-row strong { font-variant-numeric: tabular-nums; }
+        .break-row.total { font-weight: 700; }
+        .break-row.asset { color: #3d5c4c; }
+        .break-row.cost strong { color: #6e3b32; }
+        .break-note { font-size: 0.75rem; color: #8a9ba8; margin-top: 8px; line-height: 1.6; }
+        .deduction-card {
+            background: #f8f7f2;
+            border-radius: 14px;
+            border: 1px solid #e8e2d7;
+            padding: 4px 14px;
+        }
+        .deduction-item {
+            display: grid;
+            grid-template-columns: 1fr 150px 92px;
+            gap: 10px;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid #efeae2;
+        }
+        .deduction-item:last-child { border-bottom: none; }
+        .deduction-item .name { font-size: 0.88rem; font-weight: 500; color: #2d4152; }
+        .deduction-item .deduction-detail { display: block; font-size: 0.7rem; color: #8a9ba8; font-weight: 400; }
+        .checkline { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+        .checkline input { width: 16px; height: 16px; margin-top: 3px; accent-color: #4f7a6b; }
+        .unit { font-size: 0.78rem; color: #5a6c7a; text-align: right; }
+        .energy-box {
+            background: #f2efe8;
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin-top: 24px;
+            border: 1px solid #ddd6c8;
+        }
+        .energy-box h3 { font-size: 1rem; font-weight: 600; color: #3d4f5c; margin-bottom: 12px; }
+        .energy-box .row label { width: 150px; }
+        .energy-result { font-size: 1.1rem; padding: 10px 0 4px 0; font-weight: 500; line-height: 1.8; }
+        .energy-result .big-number {
+            background: #1e2f3d;
+            color: #f0ede7;
+            padding: 2px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+        .energy-result .sub-line { font-size: 0.9rem; font-weight: 400; color: #5c6f7e; }
+        .footnote {
+            font-size: 0.78rem;
+            color: #8d9caa;
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid #e8e2d7;
+            padding-top: 20px;
+            line-height: 1.85;
+        }
+        .expense-context {
+            width: 100%;
+            margin: 18px 0 22px;
+            color: #8d9caa;
+            font-size: 0.78rem;
+            line-height: 1.85;
+        }
+        .expense-context p + p { margin-top: 0.8em; }
+        .footnote .inline-code {
+            background: #eae6dd;
+            padding: 0 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: #2d4355;
+        }
+        .page-note {
+            max-width: 72ch;
+            margin: 18px auto 0;
+            color: #465967;
+            font-size: 0.95rem;
+            line-height: 1.75;
+            text-align: center;
+        }
+        .hidden { display: none !important; }
+        @media (max-width: 720px) {
+            .container { padding: 18px 12px; }
+            .matrix-header { display: none; }
+            .matrix-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+                padding: 12px 0;
+                border-bottom: 2px solid #e8e2d7;
+            }
+            .row label, .salary-detail .row label { width: 100%; }
+            .row select { flex: 1; min-width: 100px; }
+            .result-grid, .compare-grid, .monthly-grid, .calculation-details .result-grid { grid-template-columns: 1fr; }
+            .compare-grid .value { font-size: 1.7rem; }
+            .advanced-inner, .calculation-inner { padding: 0 12px 14px; }
+            h1 { font-size: 1.5rem; }
+            h1 small { margin-left: 0; font-size: 0.65rem; }
+            .result-card .value { font-size: 1.5rem; }
+            .deduction-item { grid-template-columns: 1fr; }
+            .unit { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+<div class="intro-image">
+    <img src="./why-real-hourly.png" alt="为什么要计算真实时薪：看见生命成本、让消费更真实、看见工作的真实价值、拿回选择权" width="2172" height="724">
+</div>
+<div class="container" id="app">
+    <h1>
+        ⏳ 真实时薪
+        <small>生命能量 · 中国版</small>
+    </h1>
+    <div class="philosophy">
+        💡 <strong>核心公式：</strong>真实时薪 = (年度综合收益 − 年度工作开销) ÷ 年度总耗时<br>
+        <code>年度综合收益 = 税前总包 + 公司公积金 − 个人医保 − 个人失业 − 个税</code><br>
+        个人公积金，以及你勾选计入资产的个人养老保险，留在个人账户里，不从收益里扣。单位养老保险进统筹，不计入。
+    </div>
+
+    <div class="section-title">💰 薪酬总包 <span class="badge">年度税前</span></div>
+    <div class="row">
+        <label for="incomeMode">填写方式</label>
+        <select id="incomeMode">
+            <option value="components">按薪酬构成填写（推荐）</option>
+            <option value="manual">直接填写年度税前总包</option>
+        </select>
+    </div>
+    <div id="componentInputs">
+        <div class="row"><label for="baseMonthly">基础月薪 <span class="hint">按 12 个月计入总包</span></label><input type="number" id="baseMonthly" min="0" placeholder="例如 12000" value="12000"></div>
+        <div class="row"><label for="monthlyAllowance">月度津贴 <span class="hint">按 12 个月计入总包</span></label><input type="number" id="monthlyAllowance" min="0" placeholder="例如 500" value="500"></div>
+        <div class="row"><label for="quarterlyBonus">季度绩效奖 <span class="hint">填写每季度金额，按 4 个季度计算</span></label><input type="number" id="quarterlyBonus" min="0" placeholder="没有就填 0" value="0"></div>
+        <div class="row"><label for="annualBonus">年终奖 <span class="hint">填写全年金额</span></label><input type="number" id="annualBonus" min="0" placeholder="没有就填 0" value="10000"></div>
+        <div class="row"><label for="otherAnnualIncome">其他年度收入 <span class="hint">填写全年金额</span></label><input type="number" id="otherAnnualIncome" min="0" placeholder="没有就填 0" value="0"></div>
+        <div class="salary-total"><span>自动计算的年度税前总包<small>月薪×12 + 月度津贴×12 + 季度绩效奖×4 + 年终奖 + 其他年度收入</small></span><strong id="calculatedGross">0 元</strong></div>
+    </div>
+    <div class="row hidden" id="manualGrossRow">
+        <label for="annualGross">年度税前总包</label>
+        <input type="number" id="annualGross" min="0" placeholder="例如 200000" value="">
+    </div>
+    <p class="field-note" id="bonusNote"></p>
+
+    <div class="divider"></div>
+
+    <div class="section-title">
+        🏦 社保 &amp; 公积金
+        <span class="badge">按月薪，夹在上下限里</span>
+    </div>
+
+    <div class="row">
+        <label>所在城市</label>
+        <select id="citySelect">
+            <option value="beijing">北京</option>
+            <option value="shanghai">上海</option>
+            <option value="guangzhou">广州</option>
+            <option value="shenzhen">深圳</option>
+            <option value="dongguan">东莞</option>
+            <option value="chengdu">成都</option>
+            <option value="hangzhou">杭州</option>
+            <option value="wuhan">武汉</option>
+            <option value="nanjing">南京</option>
+            <option value="chongqing">重庆</option>
+            <option value="xian">西安</option>
+            <option value="other">其他城市</option>
+        </select>
+    </div>
+    <p class="field-note" id="boundsNote"></p>
+
+    <details class="advanced-settings">
+    <summary>缴费基数上下限与自动填充</summary>
+    <div class="advanced-inner">
+    <div class="row">
+        <label>缴费基数下限</label>
+        <input type="number" id="socialMin" min="0" value="7270">
+    </div>
+    <div class="row">
+        <label>缴费基数上限</label>
+        <input type="number" id="socialMax" min="0" value="36348">
+    </div>
+    <div class="row">
+        <label>自动填基数</label>
+        <label class="check-inline">
+            <input type="checkbox" id="autoBase" checked>
+            <span>按年度总包 ÷ 12，夹在上下限里。手改下面两个基数会关掉这项。<span class="hint">多数城市公积金自动填充时暂时沿用社保上下限；东莞等单独给出公积金上下限的城市会分开夹限。超过当地公积金上限时请手改。</span></span>
+        </label>
+    </div>
+    </div>
+    </details>
+    <div class="row">
+        <label>社保缴费基数</label>
+        <input type="number" id="socialBase" min="0" placeholder="自动填充" value="">
+        <span class="inline-result" id="socialBaseLabel"></span>
+    </div>
+    <div class="row">
+        <label>公积金缴费基数</label>
+        <input type="number" id="fundBase" min="0" placeholder="自动填充" value="">
+    </div>
+    <div class="row">
+        <label>个人公积金比例</label>
+        <input type="number" id="personalFundRate" min="0" max="100" value="12" step="0.5" style="flex:0 0 90px;">
+        <span style="font-size:0.85rem; color:#4d5f6b;">%</span>
+    </div>
+    <div class="row">
+        <label>公司公积金比例</label>
+        <input type="number" id="companyFundRate" min="0" max="100" value="12" step="0.5" style="flex:0 0 90px;">
+        <span style="font-size:0.85rem; color:#4d5f6b;">%</span>
+    </div>
+    <p class="field-note">个人养老、医保、失业比例按 8%、2%、0.5%估算，不需要单独填写。</p>
+    <div class="row">
+        <label for="bonusTaxMode">年终奖计税 <span class="hint">单独计税政策可用到 2027-12-31</span></label>
+        <select id="bonusTaxMode">
+            <option value="combined">并入综合所得</option>
+            <option value="separate">单独计税</option>
+        </select>
+    </div>
+    <div class="row hidden" id="manualBonusRow">
+        <label for="manualYearEndBonus">年度总包中的年终奖金额</label>
+        <input type="number" id="manualYearEndBonus" min="0" placeholder="仅单独计税时填写" value="0">
+    </div>
+    <div class="row">
+        <label>养老保险口径</label>
+        <label class="check-inline">
+            <input type="checkbox" id="pensionAsAsset" checked>
+            <span>个人养老保险计入资产，不从收益扣除<span class="hint">个人缴纳部分进入养老保险个人账户。关掉之后，这笔会从综合收益里扣掉。单位缴纳进入统筹，两种口径都不计入收益。</span></span>
+        </label>
+    </div>
+
+    <div class="section-title">
+        📋 专项附加扣除
+        <span class="badge">现行标准</span>
+    </div>
+    <div class="deduction-card" id="deductionGroup">
+        <div class="deduction-item">
+            <div>
+                <span class="name">3 岁以下婴幼儿照护</span>
+                <span class="deduction-detail">每个 2000 元/月</span>
+            </div>
+            <input type="number" id="infantCount" min="0" step="1" value="0" aria-label="婴幼儿人数">
+            <span class="unit" id="infantPreview">0 元/年</span>
+        </div>
+        <div class="deduction-item">
+            <div>
+                <span class="name">婴幼儿扣除比例</span>
+                <span class="deduction-detail">夫妻可一方 100%，或各 50%</span>
+            </div>
+            <select id="infantShare" aria-label="婴幼儿扣除比例">
+                <option value="1">本人 100%</option>
+                <option value="0.5">本人 50%</option>
+            </select>
+            <span class="unit"></span>
+        </div>
+        <div class="deduction-item">
+            <div>
+                <span class="name">子女教育</span>
+                <span class="deduction-detail">每个子女 2000 元/月</span>
+            </div>
+            <input type="number" id="childCount" min="0" step="1" value="0" aria-label="子女人数">
+            <span class="unit" id="childPreview">0 元/年</span>
+        </div>
+        <div class="deduction-item">
+            <div>
+                <span class="name">子女教育扣除比例</span>
+            </div>
+            <select id="childShare" aria-label="子女教育扣除比例">
+                <option value="1">本人 100%</option>
+                <option value="0.5">本人 50%</option>
+            </select>
+            <span class="unit"></span>
+        </div>
+        <div class="deduction-item">
+            <div>
+                <span class="name">赡养老人</span>
+                <span class="deduction-detail">独生子女 3000 元/月；非独生子女分摊，每人每月不超过 1500</span>
+            </div>
+            <select id="elderMode" aria-label="赡养老人">
+                <option value="none">不扣除</option>
+                <option value="only">独生子女</option>
+                <option value="shared">非独生，按月填</option>
+            </select>
+            <span class="unit" id="elderPreview">0 元/年</span>
+        </div>
+        <div class="deduction-item hidden" id="elderMonthlyRow">
+            <div>
+                <span class="name">赡养分摊额</span>
+                <span class="deduction-detail">每月金额，上限 1500</span>
+            </div>
+            <input type="number" id="elderMonthly" min="0" max="1500" value="1500">
+            <span class="unit">元/月</span>
+        </div>
+        <div class="deduction-item">
+            <label class="checkline">
+                <input type="checkbox" id="rentCheck">
+                <span>
+                    <span class="name">住房租金</span>
+                    <span class="deduction-detail" id="rentStandard"></span>
+                </span>
+            </label>
+            <div>
+                <select id="rentTier" class="hidden" aria-label="住房租金分档">
+                    <option value="">选择分档</option>
+                    <option value="1500">省会 / 计划单列市等 1500</option>
+                    <option value="1100">户籍人口超 100 万 1100</option>
+                    <option value="800">其他城市 800</option>
+                </select>
+            </div>
+            <span class="unit" id="rentPreview">0 元/年</span>
+        </div>
+        <div class="deduction-item">
+            <label class="checkline">
+                <input type="checkbox" id="loanCheck">
+                <span>
+                    <span class="name">住房贷款利息</span>
+                    <span class="deduction-detail">1000 元/月。和租金不能在同一年扣除</span>
+                </span>
+            </label>
+            <span></span>
+            <span class="unit" id="loanPreview">0 元/年</span>
+        </div>
+        <div class="deduction-item">
+            <label class="checkline">
+                <input type="checkbox" id="eduDegree">
+                <span>
+                    <span class="name">继续教育 · 学历</span>
+                    <span class="deduction-detail">400 元/月</span>
+                </span>
+            </label>
+            <span></span>
+            <span class="unit" id="eduDegreePreview">0 元/年</span>
+        </div>
+        <div class="deduction-item">
+            <label class="checkline">
+                <input type="checkbox" id="eduCert">
+                <span>
+                    <span class="name">继续教育 · 职业资格</span>
+                    <span class="deduction-detail">取得证书当年 3600 元</span>
+                </span>
+            </label>
+            <span></span>
+            <span class="unit" id="eduCertPreview">0 元/年</span>
+        </div>
+    </div>
+    <div class="row" style="margin-top:8px;">
+        <label style="font-weight:600;">年度专项附加扣除合计</label>
+        <span class="inline-result" id="totalDeductionDisplay">0 元</span>
+    </div>
+    <p class="field-note" id="deductionNote"></p>
+
+    <div class="divider"></div>
+
+    <div class="section-title">⏱️ 核心时间成本 <span class="badge">每周小时数</span></div>
+    <div class="row">
+        <label for="workHours">每周工作小时</label>
+        <input type="number" id="workHours" min="0" step="0.5" value="40">
+    </div>
+    <div class="row">
+        <label for="overtimeHours">每周加班小时 <span class="hint">预计不能调休或补偿的加班时间</span></label>
+        <input type="number" id="overtimeHours" min="0" step="0.5" value="0">
+    </div>
+    <div class="row">
+        <label>通勤时间（往返）</label>
+        <input type="number" id="commuteHours" min="0" step="0.5" value="5">
+    </div>
+    <div class="row">
+        <label>上班前准备</label>
+        <input type="number" id="prepHours" min="0" step="0.5" value="2.5">
+    </div>
+    <div class="row">
+        <label>下班恢复 / 减压 <span class="hint">因工作导致的疲劳休息，没有填 0</span></label>
+        <input type="number" id="recoverHours" min="0" step="0.5" value="0">
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">💸 工作相关支出 <span class="badge">每笔开销绑定时间</span></div>
+    <div class="matrix-header">
+        <span>类别</span>
+        <span>💰 月金额（元）</span>
+        <span>⏱️ 周时间（h）</span>
+        <span>📝 备注（选填）</span>
+    </div>
+    <div class="matrix-row">
+        <span class="cat-label">外食 / 咖啡 <small>因工作没空做饭</small></span>
+        <input type="number" id="costFood" min="0" value="800">
+        <input type="number" id="timeFood" min="0" value="1.5" step="0.5">
+        <textarea id="noteFood" placeholder="如：工作日午餐"></textarea>
+    </div>
+    <div class="matrix-row">
+        <span class="cat-label">职业着装 / 美容 <small>工作形象维护</small></span>
+        <input type="number" id="costDress" min="0" value="300">
+        <input type="number" id="timeDress" min="0" value="0.5" step="0.5">
+        <textarea id="noteDress" placeholder="如：干洗、理发"></textarea>
+    </div>
+    <div class="matrix-row">
+        <span class="cat-label">交通 / 停车费 <small>通勤开销</small></span>
+        <input type="number" id="costTransit" min="0" value="400">
+        <input type="number" id="timeTransit" min="0" value="0" step="0.5">
+        <textarea id="noteTransit" placeholder="通勤时间已在上面填"></textarea>
+    </div>
+    <div class="matrix-row">
+        <span class="cat-label">减压 / 社交 <small>工作应酬 / 解压</small></span>
+        <input type="number" id="costStress" min="0" value="500">
+        <input type="number" id="timeStress" min="0" value="2" step="0.5">
+        <textarea id="noteStress" placeholder="如：周末聚餐"></textarea>
+    </div>
+    <div class="matrix-row">
+        <span class="cat-label">其他相关支出</span>
+        <input type="number" id="costOther" min="0" value="200">
+        <input type="number" id="timeOther" min="0" value="0.5" step="0.5">
+        <textarea id="noteOther" placeholder="其他工作衍生开销"></textarea>
+    </div>
+
+    <div class="expense-context">
+        <p>我们通常只看到工资收入，却忽略了获得这份收入背后消耗的时间和金钱成本。工资并不只是用坐在办公室里的工作时间换来的，因为为了工作，我们还付出了大量隐藏成本。因此，在计算真实时薪时，需要重新统计所有与工作相关的投入。</p>
+        <p>首先，需要计算为了工作投入的额外时间。除了正式工作时间，还包括上下班通勤、加班、工作准备时间，以及下班后仍然被工作占据的时间。这些时间虽然没有直接体现在工资里，但它们同样消耗了我们的生命。</p>
+        <p>其次，需要计算为了工作产生的额外支出。书中提出，这些支出应该从收入中扣除，因为它们并不是单纯的个人消费，而是为了维持工作而产生的成本。例如职业服装、形象维护、美容理发、交通费用、因为工作繁忙产生的外食支出，以及为了缓解工作压力产生的相关消费，都属于工作带来的真实成本。</p>
+        <p>因此，你截图里的几个分类——外食/咖啡、职业着装/美容、交通/停车费、减压/社交，以及其他相关支出，本质上都是在帮助计算：<strong>为了获得这份收入，我实际上付出了多少额外成本。</strong></p>
+        <p>书中的逻辑是，当我们把这些成本和时间都加入计算后，得到的数字才是真正属于自己的“真实时薪”。这个数字会改变我们看待工作的方式，因为它让我们看到：表面上的高收入，背后可能对应大量时间投入和生活牺牲。</p>
+        <p>计算真实时薪的意义，并不是单纯减少消费，而是让我们意识到，每一次消费和工作选择，本质上都和生命时间有关。当我们知道自己的时间价值，就能更清楚地判断哪些事情值得投入，哪些消费值得交换，以及自己真正想要怎样安排人生。</p>
+    </div>
+
+    <div class="flex-end">
+        <button class="btn" id="resetBtn" type="button">↺ 恢复默认</button>
+        <button class="btn btn-primary" id="calcBtn" type="button">⟳ 重新计算</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div id="results">
+        <div class="result-grid compare-grid">
+            <div class="result-card">
+                <div class="label">账面时薪 <span style="font-weight:400;">（税前总包 ÷ 每周工作与加班时间）</span></div>
+                <div class="value" id="nominalRate">0 <small>元/时</small></div>
+            </div>
+            <div class="result-card highlight" id="realCard">
+                <div class="label">真实时薪 <span style="font-weight:400;">（生命能量）</span></div>
+                <div class="value" id="realRate">0 <small>元/时</small></div>
+            </div>
+        </div>
+        <div class="result-grid monthly-grid" style="margin-top:0;">
+            <div class="result-card gold">
+                <div class="label">月度综合收益 <span style="font-weight:400;">（含公司公积金，扣医保、失业、个税）</span></div>
+                <div class="value" id="monthlyEarnings">0 <small>元</small></div>
+            </div>
+            <div class="result-card">
+                <div class="label">实际到手现金 <span style="font-weight:400;">（每月）</span></div>
+                <div class="value" id="monthlyTakeHome">0 <small>元</small></div>
+            </div>
+        </div>
+        <details class="calculation-details">
+        <summary>查看详细计算结果</summary>
+        <div class="calculation-inner">
+        <div class="result-grid">
+            <div class="result-card">
+                <div class="label">月均工作开销</div>
+                <div class="value" id="monthlyCost" style="font-size:1.4rem;">0 <small>元</small></div>
+            </div>
+            <div class="result-card">
+                <div class="label">每月实际总耗时</div>
+                <div class="value" id="monthlyTime" style="font-size:1.4rem;">0 <small>小时</small></div>
+            </div>
+            <div class="result-card">
+                <div class="label">年度个税</div>
+                <div class="value" id="annualTax" style="font-size:1.4rem;">0 <small>元</small><small>（年）</small></div>
+            </div>
+        </div>
+        <div class="breakdown" id="breakdown"></div>
+        </div>
+        </details>
+
+    <div class="footnote">
+        <strong>计算逻辑</strong><br>
+        ① 应纳税所得额 = 参与综合计税的收入 − 60,000 − 个人社保 − 个人公积金 − 专项附加扣除。个人社保含养老、医保、失业，都可税前扣除。<br>
+        ② 年终奖选「并入综合所得」时，参与综合计税的收入就是总包。选「单独计税」时，从综合所得中拆出年终奖，按月度税率表单独计税。这项政策可用到 2027 年 12 月 31 日。<br>
+        ③ 年度综合收益 = 总包 + 公司公积金 − 个人医保 − 个人失业 − 个税。个人公积金不扣。个人养老保险默认不扣；取消勾选后会扣。单位养老保险不计入。<br>
+        ④ 当月到手现金 = 税前总包 ÷ 12 − 个人养老 − 个人医保 − 个人失业 − 个人公积金 − 个税 ÷ 12。这里始终扣除个人养老和个人公积金，不含公司公积金，也不扣工作开销。<br>
+        ⑤ 年度总耗时 =（每周工作时间 + 不调休或补偿的加班 + 通勤 + 准备 + 恢复 + 支出绑定时间）× 52。月均是年度 ÷ 12。<br>
+        ⑥ 真实时薪 =（年度综合收益 − 年度工作开销）÷ 年度总耗时，可以为负。<br>
+        社保上下限核对到 2026-09-30，只预填了有来源的城市。医保未加各地大额医疗固定额。填写记在这个浏览器里。
+    </div>
+    <div class="energy-box">
+        <h3>⚡ 生命能量兑换器</h3>
+        <div class="row">
+            <label>商品 / 服务价格</label>
+            <input type="number" id="itemPrice" min="0" placeholder="例如 5000" value="5000">
+        </div>
+        <div class="energy-result" id="energyResult">
+            这件物品要用掉 <span class="big-number" id="hoursNeeded">0</span> 小时生命能量
+            <div class="sub-line" id="lifeTimeDisplay"></div>
+        </div>
+    </div>
+    <p class="page-note">本页面仅作金钱计算，同时请考虑工作提供的钱以外的价值，例如成长性、安全感、稳定性等等。</p>
+    </div>
+</div>
+
+<script>
+    // 2026-09-30 核对。没有把握的城市不预填数字。
+    // 北京：市人社局 2026 年度缴费基数通告，7 月起五险 7270–36348。
+    // 上海、四川：2026-09-18《中国劳动保障报》转载的已公布数。上海为 7 月起的社保上下限；四川为养老、失业、工伤。
+    // 深圳：2026 年 9 月公开报道中的职工养老保险 4775–27549，医保可能不同。
+    // 东莞：养老/医保公开报道 4775–27549；失业另档 2080–26298、个人 0.2%。公积金：东莞市住房公积金管理中心 2026-08-28 通知，上限 27700（2026-07 起），新入职下限 2300（2026-09-01 起）。
+    const cities = {
+        beijing: { rent: 1500, min: 7270, max: 36348, note: '2026 年 7 月起，北京职工养老、医疗、失业、工伤月缴费基数 7270–36348 元。' },
+        shanghai: { rent: 1500, min: 7546, max: 37731, note: '2026 年 7 月起，公开报道中的上海社保月缴费基数 7546–37731 元。' },
+        guangzhou: { rent: 1500, min: null, max: null, note: '广东 2026 年基数已经调整。这里没有写入未经核对的数字，请按当地公告填上下限。' },
+        shenzhen: { rent: 1500, min: 4775, max: 27549, note: '2026 年公开报道中的深圳职工养老保险基数 4775–27549 元。医保上下限可能不同，可以改。' },
+        dongguan: {
+            rent: null,
+            defaultRentTier: 1100,
+            min: 4775,
+            max: 27549,
+            fundMin: 2300,
+            fundMax: 27700,
+            note: '东莞预填养老/医保基数 4775–27549 元（2026 年公开报道，与广东职工养老口径一致）。失业保险在东莞是另一套基数 2080–26298 元、个人比例 0.2%；本页按统一的 0.5%估算。公积金按东莞市住房公积金管理中心 2026-08-28 通知：上限 27700 元（2026 年 7 月起），2026-09-01 起新入职下限 2300 元（存量缴存人在 2027-01 前可不低于 2080）。东莞不是直辖市、省会或计划单列市，住房租金请自选分档；城区人口超 100 万，默认先选 1100 元/月。'
+        },
+        chengdu: { rent: 1500, min: 4699, max: 23493, note: '2026 年 9 月四川公布的养老、失业、工伤基数 4699–23493 元。成都医保可能另有口径，可以改。' },
+        hangzhou: { rent: 1500, min: null, max: null, note: '请按浙江省 2026 年公告填写上下限。' },
+        wuhan: { rent: 1500, min: null, max: null, note: '请按湖北省 2026 年公告填写上下限。' },
+        nanjing: { rent: 1500, min: null, max: null, note: '请按江苏省 2026 年公告填写上下限。2026 年初江苏曾暂按 2025 年标准（4952–24762）执行，最终数以公告为准。' },
+        chongqing: { rent: 1500, min: null, max: null, note: '请按重庆市 2026 年公告填写上下限。' },
+        xian: { rent: 1500, min: null, max: null, note: '陕西 2026 年基数已经调整。这里没有写入未经核对的数字，请按当地公告填上下限。' },
+        other: { rent: null, min: null, max: null, note: '填写这座城市的下限和上限。住房租金请另选分档。' }
+    };
+
+    const WEEKS_PER_YEAR = 52;
+    const STORAGE_KEY = 'real-hourly-v1';
+    const moneyIds = ['costFood', 'costDress', 'costTransit', 'costStress', 'costOther'];
+    const timeIds = ['timeFood', 'timeDress', 'timeTransit', 'timeStress', 'timeOther'];
+
+    const $ = (id) => document.getElementById(id);
+
+    function num(id) {
+        const v = parseFloat($(id).value);
+        return Number.isFinite(v) ? v : 0;
+    }
+
+    function yuan(n) {
+        return Math.round(n).toLocaleString('zh-CN');
+    }
+
+    function moneyText(n) {
+        const rounded = Math.round(n);
+        const body = Math.abs(rounded).toLocaleString('zh-CN');
+        return (rounded < 0 ? '−' : '') + body + ' 元';
+    }
+
+    function rateText(n) {
+        if (n == null || !Number.isFinite(n)) return '—';
+        const body = Math.abs(n).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (n < 0 ? '−' : '') + body;
+    }
+
+    function calcAnnualTax(income) {
+        if (income <= 0) return 0;
+        if (income <= 36000) return income * 0.03;
+        if (income <= 144000) return income * 0.10 - 2520;
+        if (income <= 300000) return income * 0.20 - 16920;
+        if (income <= 420000) return income * 0.25 - 31920;
+        if (income <= 660000) return income * 0.30 - 52920;
+        if (income <= 960000) return income * 0.35 - 85920;
+        return income * 0.45 - 181920;
+    }
+
+    function calcBonusTax(bonus) {
+        if (bonus <= 0) return 0;
+        const monthly = bonus / 12;
+        const bands = [
+            [3000, 0.03, 0],
+            [12000, 0.10, 210],
+            [25000, 0.20, 1410],
+            [35000, 0.25, 2660],
+            [55000, 0.30, 4410],
+            [80000, 0.35, 7160],
+            [Infinity, 0.45, 15160]
+        ];
+        const band = bands.find(([cap]) => monthly <= cap);
+        return bonus * band[1] - band[2];
+    }
+
+    function detailPackage() {
+        const base = Math.max(0, num('baseMonthly'));
+        const allowance = Math.max(0, num('monthlyAllowance'));
+        const quarterlyBonus = Math.max(0, num('quarterlyBonus'));
+        const yearEndBonus = Math.max(0, num('annualBonus'));
+        const otherAnnualIncome = Math.max(0, num('otherAnnualIncome'));
+        const gross = base * 12 + allowance * 12 + quarterlyBonus * 4 + yearEndBonus + otherAnnualIncome;
+        return {
+            gross,
+            yearEndBonus,
+            formula: yuan(base) + ' × 12 + ' + yuan(allowance) + ' × 12 + ' + yuan(quarterlyBonus) + ' × 4 + ' + yuan(yearEndBonus) + ' + ' + yuan(otherAnnualIncome)
+        };
+    }
+
+    function annualGrossValue(pack) {
+        return $('incomeMode').value === 'components' ? pack.gross : Math.max(0, num('annualGross'));
+    }
+
+    function updateIncomeMode() {
+        const components = $('incomeMode').value === 'components';
+        $('componentInputs').classList.toggle('hidden', !components);
+        $('manualGrossRow').classList.toggle('hidden', components);
+    }
+
+    function currentCity() {
+        return cities[$('citySelect').value] || cities.other;
+    }
+
+    function rentMonthly() {
+        const city = currentCity();
+        if (city.rent) return city.rent;
+        const tier = parseFloat($('rentTier').value);
+        return Number.isFinite(tier) ? tier : 0;
+    }
+
+    function updateCityNote() {
+        const city = currentCity();
+        let note = city.note;
+        if (city.min != null && (String(city.min) !== $('socialMin').value || String(city.max) !== $('socialMax').value)) {
+            note += ' 社保上下限已被改过。';
+        }
+        $('boundsNote').textContent = note;
+        if (city.rent) {
+            $('rentTier').classList.add('hidden');
+            $('rentStandard').textContent = '这座城市按 1500 元/月（直辖市、省会或计划单列市）';
+        } else {
+            $('rentTier').classList.remove('hidden');
+            if (city.defaultRentTier) {
+                $('rentStandard').textContent = '不是直辖市 / 省会 / 计划单列市。请选择分档；城区人口超 100 万时常用 1100 元/月';
+            } else {
+                $('rentStandard').textContent = '其他城市请选择 1500 / 1100 / 800 元每月';
+            }
+        }
+    }
+
+    function applyCityPreset() {
+        const city = currentCity();
+        $('socialMin').value = city.min == null ? '' : city.min;
+        $('socialMax').value = city.max == null ? '' : city.max;
+        if (!city.rent && city.defaultRentTier != null) {
+            $('rentTier').value = String(city.defaultRentTier);
+        } else if (!city.rent && !city.defaultRentTier) {
+            /* 其他城市：保留用户已选分档 */
+        }
+        updateCityNote();
+    }
+
+    function specialDeduction() {
+        const notes = [];
+        const infantCount = Math.max(0, Math.round(num('infantCount')));
+        const childCount = Math.max(0, Math.round(num('childCount')));
+        const infantShare = parseFloat($('infantShare').value) || 1;
+        const childShare = parseFloat($('childShare').value) || 1;
+        const infant = infantCount * 2000 * 12 * infantShare;
+        const child = childCount * 2000 * 12 * childShare;
+
+        let elder = 0;
+        const elderMode = $('elderMode').value;
+        $('elderMonthlyRow').classList.toggle('hidden', elderMode !== 'shared');
+        if (elderMode === 'only') elder = 3000 * 12;
+        if (elderMode === 'shared') {
+            let monthly = num('elderMonthly');
+            if (monthly > 1500) {
+                monthly = 1500;
+                $('elderMonthly').value = 1500;
+                $('elderMonthly').dataset.capped = '1';
+            }
+            if ($('elderMonthly').dataset.capped === '1') {
+                notes.push('赡养分摊已按每人每月 1500 元上限计算。');
+            }
+            elder = Math.max(0, monthly) * 12;
+        }
+
+        let rent = 0;
+        let loan = 0;
+        if ($('rentCheck').checked && $('loanCheck').checked) {
+            $('loanCheck').checked = false;
+            notes.push('住房租金和住房贷款利息不能在同一年扣除，已保留住房租金。');
+        }
+        const mutex = $('deductionNote').dataset.mutex;
+        if (mutex === 'rent') notes.push('已取消住房贷款利息。这两项不能在同一年扣除。');
+        if (mutex === 'loan') notes.push('已取消住房租金。这两项不能在同一年扣除。');
+        if ($('rentCheck').checked) {
+            const monthly = rentMonthly();
+            rent = monthly * 12;
+            if (!currentCity().rent && !monthly) notes.push('住房租金还没选分档，这项先按 0 计算。');
+        }
+        if ($('loanCheck').checked) loan = 12000;
+
+        const degree = $('eduDegree').checked ? 4800 : 0;
+        const cert = $('eduCert').checked ? 3600 : 0;
+        const total = infant + child + elder + rent + loan + degree + cert;
+
+        $('infantPreview').textContent = yuan(infant) + ' 元/年';
+        $('childPreview').textContent = yuan(child) + ' 元/年';
+        $('elderPreview').textContent = yuan(elder) + ' 元/年';
+        $('rentPreview').textContent = yuan(rent) + ' 元/年';
+        $('loanPreview').textContent = yuan(loan) + ' 元/年';
+        $('eduDegreePreview').textContent = yuan(degree) + ' 元/年';
+        $('eduCertPreview').textContent = yuan(cert) + ' 元/年';
+        $('totalDeductionDisplay').textContent = yuan(total) + ' 元';
+        return { total, notes };
+    }
+
+    function clampWithBounds(monthly, min, max) {
+        const hasMin = Number.isFinite(min) && min > 0;
+        const hasMax = Number.isFinite(max) && max > 0;
+        if (hasMin && hasMax && max >= min) {
+            return { value: Math.round(Math.min(max, Math.max(min, monthly))), capped: true };
+        }
+        if (hasMin && monthly < min) return { value: Math.round(min), capped: true };
+        if (hasMax && monthly > max) return { value: Math.round(max), capped: true };
+        return { value: Math.round(monthly), capped: false };
+    }
+
+    function clampBase(monthly) {
+        return clampWithBounds(monthly, parseFloat($('socialMin').value), parseFloat($('socialMax').value));
+    }
+
+    function clampFundBase(monthly) {
+        const city = currentCity();
+        if (city.fundMin != null || city.fundMax != null) {
+            return clampWithBounds(monthly, city.fundMin, city.fundMax);
+        }
+        return clampBase(monthly);
+    }
+
+    function row(label, value, cls) {
+        return '<div class="break-row ' + (cls || '') + '"><span>' + label + '</span><strong>' + value + '</strong></div>';
+    }
+
+    function calculate() {
+        updateCityNote();
+        updateIncomeMode();
+        const pack = detailPackage();
+        const annualGross = annualGrossValue(pack);
+        $('calculatedGross').textContent = yuan(pack.gross) + ' 元';
+        let bonus = $('incomeMode').value === 'components' ? pack.yearEndBonus : Math.max(0, num('manualYearEndBonus'));
+        const bonusNote = [];
+        if (bonus > annualGross) {
+            bonus = annualGross;
+            bonusNote.push('年终奖高于总包，计税时按总包封顶。');
+        }
+        const separate = $('bonusTaxMode').value === 'separate';
+        if (!separate) bonusNote.push('年终奖并入综合所得计税。');
+        else if (bonus === 0) bonusNote.push('没有可单独计税的年终奖金额。');
+        $('bonusNote').textContent = bonusNote.join('');
+        $('manualBonusRow').classList.toggle('hidden', $('incomeMode').value !== 'manual' || !separate);
+
+        const monthlySalary = annualGross / 12;
+        if ($('autoBase').checked) {
+            const socialClamped = clampBase(monthlySalary);
+            const fundClamped = clampFundBase(monthlySalary);
+            $('socialBase').value = socialClamped.value;
+            $('fundBase').value = fundClamped.value;
+            if (socialClamped.capped && fundClamped.capped && socialClamped.value !== fundClamped.value) {
+                $('socialBaseLabel').textContent = '社保与公积金已分别夹限';
+            } else if (socialClamped.capped || fundClamped.capped) {
+                $('socialBaseLabel').textContent = '已夹在上下限内';
+            } else {
+                $('socialBaseLabel').textContent = '未填上下限，暂不封顶';
+            }
+        } else {
+            $('socialBaseLabel').textContent = '手改';
+        }
+
+        const socialBase = Math.max(0, num('socialBase'));
+        const fundBase = Math.max(0, num('fundBase'));
+        const pension = Math.round(socialBase * 0.08 * 12);
+        const medical = Math.round(socialBase * 0.02 * 12);
+        const unemployment = Math.round(socialBase * 0.005 * 12);
+        const personalFund = Math.round(fundBase * (num('personalFundRate') / 100) * 12);
+        const companyFund = Math.round(fundBase * (num('companyFundRate') / 100) * 12);
+        const pensionAsAsset = $('pensionAsAsset').checked;
+
+        const deduction = specialDeduction();
+        const socialForTax = pension + medical + unemployment;
+        const comprehensiveIncome = separate ? annualGross - bonus : annualGross;
+        const taxable = comprehensiveIncome - 60000 - socialForTax - personalFund - deduction.total;
+        const comprehensiveTax = Math.round(calcAnnualTax(taxable));
+        const bonusTax = separate ? Math.round(calcBonusTax(bonus)) : 0;
+        const annualTax = comprehensiveTax + bonusTax;
+
+        let benefit = annualGross + companyFund - medical - unemployment - annualTax;
+        if (!pensionAsAsset) benefit -= pension;
+        const annualCost = moneyIds.reduce((sum, id) => sum + Math.max(0, num(id)), 0) * 12;
+        const net = benefit - annualCost;
+        const takeHomeMonthly = (annualGross - pension - medical - unemployment - personalFund - annualTax) / 12;
+
+        const weeklyMatrix = timeIds.reduce((sum, id) => sum + Math.max(0, num(id)), 0);
+        const weeklyWork = Math.max(0, num('workHours')) + Math.max(0, num('overtimeHours'));
+        const weeklyTime = weeklyWork + Math.max(0, num('commuteHours')) + Math.max(0, num('prepHours')) + Math.max(0, num('recoverHours')) + weeklyMatrix;
+        const annualHours = weeklyTime * WEEKS_PER_YEAR;
+        const monthlyHours = annualHours / 12;
+        const nominal = weeklyWork > 0 ? annualGross / (weeklyWork * WEEKS_PER_YEAR) : null;
+        const real = annualHours > 0 ? net / annualHours : null;
+
+        $('nominalRate').innerHTML = rateText(nominal) + ' <small>元/时</small>';
+        $('realRate').innerHTML = rateText(real) + ' <small>元/时</small>';
+        $('realCard').classList.toggle('highlight', !(real < 0));
+        $('realCard').classList.toggle('negative', real < 0);
+        $('monthlyEarnings').innerHTML = yuan(benefit / 12) + ' <small>元</small>';
+        $('monthlyTakeHome').innerHTML = yuan(takeHomeMonthly) + ' <small>元</small>';
+        $('monthlyCost').innerHTML = yuan(annualCost / 12) + ' <small>元</small>';
+        $('monthlyTime').innerHTML = (Math.round(monthlyHours * 10) / 10).toLocaleString('zh-CN') + ' <small>小时</small>';
+        $('annualTax').innerHTML = yuan(annualTax) + ' <small>元</small><small>（年）</small>';
+
+        const taxLabel = separate
+            ? '个税（综合所得 ' + yuan(comprehensiveTax) + ' + 奖金 ' + yuan(bonusTax) + '）'
+            : '个税（并入综合所得）';
+        let html = '';
+        html += row('税前总包', moneyText(annualGross));
+        html += row('公司公积金', '+ ' + moneyText(companyFund), 'asset');
+        html += row('个人医保', '− ' + moneyText(medical), 'cost');
+        html += row('个人失业', '− ' + moneyText(unemployment), 'cost');
+        if (!pensionAsAsset) html += row('个人养老保险', '− ' + moneyText(pension), 'cost');
+        html += row(taxLabel, '− ' + moneyText(annualTax), 'cost');
+        html += row('年度综合收益', moneyText(benefit), 'total');
+        html += row('年度工作开销', '− ' + moneyText(annualCost), 'cost');
+        html += row('年度净收益', moneyText(net), 'total');
+        html += row('年度总耗时', (Math.round(annualHours * 10) / 10).toLocaleString('zh-CN') + ' 小时');
+        html += row('真实时薪', real == null ? '—' : rateText(real) + ' 元/时', 'total');
+        html += row('税前总包 ÷ 12', moneyText(annualGross / 12));
+        html += row('− 个人养老（到手口径始终扣）', '− ' + moneyText(pension / 12), 'cost');
+        html += row('− 个人医保', '− ' + moneyText(medical / 12), 'cost');
+        html += row('− 个人失业', '− ' + moneyText(unemployment / 12), 'cost');
+        html += row('− 个人公积金（到手口径始终扣）', '− ' + moneyText(personalFund / 12), 'cost');
+        html += row('− 个税 ÷ 12', '− ' + moneyText(annualTax / 12), 'cost');
+        html += row('当月到手现金', moneyText(takeHomeMonthly), 'total');
+        html += '<p class="break-note">';
+        html += pensionAsAsset
+            ? '个人养老保险 ' + yuan(pension) + ' 元进入个人账户，真实时薪口径下计入资产、不从综合收益扣除；当月到手现金仍会扣掉。'
+            : '个人养老保险 ' + yuan(pension) + ' 元已从综合收益扣除，到手现金同样扣除。';
+        html += ' 个人公积金 ' + yuan(personalFund) + ' 元进入个人账户：真实时薪不扣，到手现金要扣。公司公积金不进到手现金。';
+        html += ' 单位养老保险进入统筹，不计入收益。应纳税所得额 ' + yuan(Math.max(0, taxable)) + ' 元。';
+        if (deduction.notes.length) html += ' ' + deduction.notes.join('');
+        html += '</p>';
+        $('breakdown').innerHTML = html;
+        $('deductionNote').textContent = deduction.notes.join('');
+
+        const price = Math.max(0, num('itemPrice'));
+        if (!(real > 0)) {
+            $('hoursNeeded').textContent = '—';
+            $('lifeTimeDisplay').textContent = annualHours <= 0
+                ? '还没有总耗时，填了每周小时数之后才能换算。'
+                : '真实时薪不是正数，这份价格没法换成工作时间。';
+        } else if (price <= 0) {
+            $('hoursNeeded').textContent = '0';
+            $('lifeTimeDisplay').textContent = '填一个价格后，按真实时薪换算。';
+        } else {
+            const hours = price / real;
+            const weeks = weeklyTime > 0 ? hours / weeklyTime : 0;
+            $('hoursNeeded').textContent = (Math.round(hours * 10) / 10).toLocaleString('zh-CN');
+            $('lifeTimeDisplay').textContent = '这些小时已经含通勤、准备、恢复和支出绑定的时间。按你每周 ' +
+                (Math.round(weeklyTime * 10) / 10).toLocaleString('zh-CN') + ' 小时的总耗时，大约 ' +
+                (Math.round(weeks * 10) / 10).toLocaleString('zh-CN') + ' 周。';
+        }
+
+        saveState();
+    }
+
+    function saveState() {
+        const data = { v: 1 };
+        document.querySelectorAll('input, select, textarea').forEach((el) => {
+            if (!el.id) return;
+            data[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+        });
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {
+            /* 无痕模式等写不进去时，计算仍然继续 */
+        }
+    }
+
+    function restoreState() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        try {
+            const data = JSON.parse(raw);
+            if (!data || data.v !== 1) return false;
+            Object.keys(data).forEach((id) => {
+                const el = $(id);
+                if (!el) return;
+                if (el.type === 'checkbox') el.checked = !!data[id];
+                else el.value = data[id];
+            });
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+
+    function resetAll() {
+        localStorage.removeItem(STORAGE_KEY);
+        $('incomeMode').value = 'components';
+        $('annualGross').value = '';
+        $('manualYearEndBonus').value = 0;
+        $('bonusTaxMode').value = 'combined';
+        $('baseMonthly').value = 12000;
+        $('monthlyAllowance').value = 500;
+        $('quarterlyBonus').value = 0;
+        $('annualBonus').value = 10000;
+        $('otherAnnualIncome').value = 0;
+        $('citySelect').value = 'beijing';
+        $('socialMin').value = 7270;
+        $('socialMax').value = 36348;
+        $('autoBase').checked = true;
+        $('personalFundRate').value = 12;
+        $('companyFundRate').value = 12;
+        $('pensionAsAsset').checked = true;
+        $('infantCount').value = 0;
+        $('infantShare').value = '1';
+        $('childCount').value = 0;
+        $('childShare').value = '1';
+        $('elderMode').value = 'none';
+        $('elderMonthly').value = 1500;
+        $('rentCheck').checked = false;
+        $('rentTier').value = '';
+        $('loanCheck').checked = false;
+        $('eduDegree').checked = false;
+        $('eduCert').checked = false;
+        $('workHours').value = 40;
+        $('overtimeHours').value = 0;
+        $('commuteHours').value = 5;
+        $('prepHours').value = 2.5;
+        $('recoverHours').value = 0;
+        [['costFood', 800], ['timeFood', 1.5], ['costDress', 300], ['timeDress', 0.5], ['costTransit', 400], ['timeTransit', 0], ['costStress', 500], ['timeStress', 2], ['costOther', 200], ['timeOther', 0.5]].forEach(([id, value]) => {
+            $(id).value = value;
+        });
+        ['noteFood', 'noteDress', 'noteTransit', 'noteStress', 'noteOther'].forEach((id) => { $(id).value = ''; });
+        $('itemPrice').value = 5000;
+        document.querySelectorAll('details').forEach((el) => { el.open = false; });
+        $('deductionNote').dataset.mutex = '';
+        calculate();
+    }
+
+    function markMutex(source) {
+        const rent = $('rentCheck');
+        const loan = $('loanCheck');
+        if (source === 'rent' && rent.checked && loan.checked) {
+            loan.checked = false;
+            $('deductionNote').dataset.mutex = 'rent';
+        } else if (source === 'loan' && loan.checked && rent.checked) {
+            rent.checked = false;
+            $('deductionNote').dataset.mutex = 'loan';
+        } else {
+            $('deductionNote').dataset.mutex = '';
+        }
+        calculate();
+    }
+
+    $('incomeMode').addEventListener('change', () => {
+        if ($('incomeMode').value === 'manual' && !num('annualGross')) {
+            $('annualGross').value = Math.round(detailPackage().gross);
+        }
+        calculate();
+    });
+    $('resetBtn').addEventListener('click', resetAll);
+    $('calcBtn').addEventListener('click', calculate);
+    $('citySelect').addEventListener('change', () => {
+        applyCityPreset();
+        calculate();
+    });
+    $('citySelect').dataset.bound = '1';
+    $('socialBase').addEventListener('input', () => { $('autoBase').checked = false; });
+    $('fundBase').addEventListener('input', () => { $('autoBase').checked = false; });
+    $('elderMonthly').addEventListener('input', () => {
+        if (num('elderMonthly') <= 1500) $('elderMonthly').dataset.capped = '';
+    });
+    $('rentCheck').addEventListener('change', () => markMutex('rent'));
+    $('loanCheck').addEventListener('change', () => markMutex('loan'));
+    $('rentCheck').dataset.bound = '1';
+    $('loanCheck').dataset.bound = '1';
+
+    document.querySelectorAll('input, select, textarea').forEach((el) => {
+        if (el.dataset.bound) return;
+        el.addEventListener('input', calculate);
+        el.addEventListener('change', calculate);
+    });
+
+    restoreState();
+    calculate();
+</script>
+</body>
+</html>
